@@ -1,0 +1,251 @@
+
+/* MAIN DASHBOARD */
+.dashboard {
+  min-height: 100vh;
+  background: #f7f8f5;
+  color: #26352f;
+  font-family: Arial, sans-serif;
+}
+
+/* NAVBAR */
+.dashboard-nav {
+  min-height: 80px;
+  padding: 0 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  border-bottom: 1px solid #e8ede8;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.03);
+}
+
+.dashboard-nav h2 {
+  color: #294d3d;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.dashboard-nav span {
+  color: #c17a45;
+  font-weight: 700;
+}
+
+.dashboard-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* LOGOUT */
+.logout-btn {
+  background: #c17a45;
+  color: white;
+  padding: 11px 24px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  background: #a96332;
+  transform: translateY(-2px);
+}
+
+/* MAIN CONTENT */
+.dashboard-content {
+  max-width: 1250px;
+  margin: auto;
+  padding: 55px 35px;
+}
+
+.dashboard-content h1 {
+  color: #294d3d;
+  font-size: 36px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.dashboard-content > p {
+  color: #788078;
+  font-size: 16px;
+  margin-top: 10px;
+  line-height: 1.6;
+}
+
+/* SUMMARY CARDS */
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.dashboard-card {
+  background: white;
+  padding: 30px;
+  border-radius: 18px;
+  border: 1px solid #e8ede8;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+  transition: 0.3s;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(41, 77, 61, 0.10);
+}
+
+.dashboard-card h3 {
+  color: #788078;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.dashboard-card h2 {
+  color: #294d3d;
+  font-size: 38px;
+  margin-top: 15px;
+  font-weight: 800;
+}
+
+/* ACTION SECTIONS */
+.dashboard-action {
+  background: #294d3d;
+  color: white;
+  padding: 40px;
+  border-radius: 20px;
+  margin-top: 40px;
+  box-shadow: 0 10px 25px rgba(41, 77, 61, 0.12);
+}
+
+.dashboard-action h2 {
+  color: white;
+  font-size: 25px;
+}
+
+.dashboard-action p {
+  color: #d9e2dc;
+  margin: 15px 0 25px;
+  line-height: 1.6;
+}
+
+/* FORMS */
+.dashboard-action form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 450px;
+}
+
+.dashboard-action form label {
+  color: white;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.dashboard-action form input,
+.dashboard-action form select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 9px;
+  font-size: 15px;
+  background: white;
+  color: #26352f;
+  transition: 0.2s;
+}
+
+.dashboard-action form input:focus,
+.dashboard-action form select:focus {
+  outline: 2px solid #c17a45;
+  border-color: #c17a45;
+}
+
+/* BUTTONS */
+.dashboard-action button {
+  background: #c17a45;
+  color: white;
+  padding: 13px 25px;
+  border-radius: 25px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.dashboard-action button:hover {
+  background: #a96332;
+  transform: translateY(-2px);
+}
+
+.dashboard-action form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* GENERAL BUTTONS */
+.dashboard button {
+  transition: 0.3s;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 900px) {
+  .dashboard-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dashboard-content {
+    padding: 40px 5%;
+  }
+}
+
+@media (max-width: 650px) {
+  .dashboard-nav {
+    padding: 15px 5%;
+    min-height: 65px;
+    gap: 10px;
+  }
+
+  .dashboard-nav h2 {
+    font-size: 20px;
+  }
+
+  .dashboard-nav-right {
+    gap: 8px;
+  }
+
+  .logout-btn {
+    padding: 9px 15px;
+    font-size: 13px;
+  }
+
+  .dashboard-content {
+    padding: 35px 5%;
+  }
+
+  .dashboard-content h1 {
+    font-size: 27px;
+  }
+
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-top: 25px;
+  }
+
+  .dashboard-card {
+    padding: 23px;
+  }
+
+  .dashboard-action {
+    padding: 25px 20px;
+    margin-top: 25px;
+  }
+
+  .dashboard-action h2 {
+    font-size: 21px;
+  }
+}
