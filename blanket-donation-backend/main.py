@@ -151,7 +151,12 @@ def register_donor(donor: Donor):
 class NGO(BaseModel):
     name: str = Field(min_length=2)
     email: EmailStr
-    location: str
+    location: str = Field(min_length=3)
+    phone: str = Field(
+        min_length=10,
+        max_length=10,
+        pattern=r"^[0-9]{10}$"
+    )
     password: str = Field(min_length=8)
 
 @app.post("/ngos")
@@ -164,15 +169,16 @@ def register_ngo(ngo: NGO):
 
         cursor.execute(
             """
-            INSERT INTO ngos (name, email, location, password_hash)
-            VALUES (?, ?, ?, ?)
+            INSERT INTO ngos (name, email, location, phone, password_hash)
+            VALUES (?, ?, ?, ?, ?)
             """,
             (
-                ngo.name,
-                str(ngo.email),
-                ngo.location,
-                hashed
-            )
+             ngo.name,
+             str(ngo.email),
+             ngo.location,
+             ngo.phone,
+             hashed
+)
         )
 
         conn.commit()
@@ -449,6 +455,7 @@ def get_donation_requests(
             donation_requests.id,
             ngos.name AS ngo_name,
             ngos.location,
+            ngos.phone AS ngo_phone,
             donation_requests.blanket_quantity,
             donation_requests.status
         FROM donation_requests

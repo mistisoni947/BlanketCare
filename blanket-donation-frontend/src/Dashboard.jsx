@@ -420,6 +420,7 @@ function Dashboard({ role }) {
                       <>
                         <p>NGO Name: {item.ngo_name}</p>
                         <p>Location: {item.location}</p>
+                        <p>Phone: {item.ngo_phone}</p>
                       </>
                     ) : (
                       <p>Donor: {item.donor_name}</p>

@@ -24,11 +24,12 @@ def create_tables():
         name TEXT NOT NULL,
         email TEXT UNIQUE NOT NULL,
         location TEXT NOT NULL,
+        phone TEXT,
         password_hash TEXT
     )
     """)
 
-    # Existing database mein password columns add karna
+    # Add missing columns to existing databases
     for table in ["donors", "ngos"]:
         cursor.execute(f"PRAGMA table_info({table})")
         columns = [row["name"] for row in cursor.fetchall()]
@@ -36,6 +37,11 @@ def create_tables():
         if "password_hash" not in columns:
             cursor.execute(
                 f"ALTER TABLE {table} ADD COLUMN password_hash TEXT"
+            )
+
+        if table == "ngos" and "phone" not in columns:
+            cursor.execute(
+                "ALTER TABLE ngos ADD COLUMN phone TEXT"
             )
 
     # Donations table

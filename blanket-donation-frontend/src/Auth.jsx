@@ -24,7 +24,7 @@ function Auth({ onLogin }) {
       if (mode === 'register') {
         const formData = role === 'donor'
           ? { name, email, phone, password }
-          : { name, email, location, password }
+          : { name, email, location, phone, password }
 
         await registerUser(formData, role)
 
@@ -115,9 +115,22 @@ function Auth({ onLogin }) {
                     required
                   />
                 </div>
+
               )}
             </>
           )}
+          <div className="form-group">
+  <label>NGO Phone Number</label>
+  <input
+    type="tel"
+    placeholder="Enter 10-digit phone number"
+    value={phone}
+    onChange={(e) => setPhone(e.target.value)}
+    pattern="[0-9]{10}"
+    maxLength="10"
+    required
+  />
+</div>
 
           <div className="form-group">
             <label>Email Address</label>
