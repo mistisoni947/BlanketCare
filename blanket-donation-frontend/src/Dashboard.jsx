@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import './Dashboard.css'
 
-const API_URL = 'http://127.0.0.1:8000'
+const API_URL = 'https://blanketcare-backend.onrender.com'
 
 function Dashboard({ role }) {
   const isDonor = role === 'donor'
